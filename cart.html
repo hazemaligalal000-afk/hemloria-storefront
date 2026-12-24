@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" type="image/png" href="/cdn/shop/files/Lunya_Favicon__crop-center_height-48.png">
+  <title>Your Bag — Hemloria</title>
+  <style>
+    :root { --plum:#4d1f50; --plum-dark:#38153a; --bg:#ffffff; --tint:#f6f2f7; --border:#dfd4e2; --muted:#7c5c80; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--plum); background:var(--bg); line-height:1.6; }
+    .bar { background:var(--plum); color:#fff; text-align:center; padding:10px 16px; font-size:11px; letter-spacing:.06em; text-transform:uppercase; }
+    header { border-bottom:1px solid var(--border); padding:16px 24px; display:flex; align-items:center; justify-content:space-between; max-width:1360px; margin:0 auto; }
+    header img { height:40px; width:auto; display:block; }
+    nav a { color:var(--plum); text-decoration:none; font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; margin-left:20px; }
+    main { max-width:960px; margin:0 auto; padding:48px 24px 80px; min-height:60vh; }
+    h1 { font-size:28px; font-weight:500; margin:0 0 18px; }
+    .btn { display:inline-block; background:var(--plum); color:#fff; text-decoration:none; padding:12px 26px; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; border:1px solid var(--plum); cursor:pointer; }
+    .btn--outline { background:#fff; color:var(--plum); }
+    .bag-item { display:grid; grid-template-columns:90px 1fr auto; gap:18px; align-items:center; padding:16px 0; border-bottom:1px solid var(--border); }
+    .bag-item img { width:90px; height:115px; object-fit:cover; background:var(--tint); border:1px solid var(--border); }
+    .bag-summary { margin-top:28px; padding:24px; background:var(--tint); border:1px solid var(--border); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; }
+  </style>
+</head>
+<body>
+  <div class="bar">HEMLORIA — AMERICAN DENIM &amp; LUXURY LOUNGEWEAR</div>
+  <header>
+    <a href="/"><img src="/cdn/shop/t/1338/assets/hemloria-logo.png" alt="Hemloria"></a>
+    <nav>
+      <a href="/collections/american-denim">American Denim</a>
+      <a href="/collections/mens-jeans">Men's Jeans</a>
+      <a href="/collections/womens-jeans">Women's Jeans</a>
+      <a href="/collections/denim-jackets">Denim Jackets</a>
+      <a href="/search">Search</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Your Shopping Bag</h1>
+    <div id="bagContainer"></div>
+  </main>
+  <footer style="border-top:1px solid #dfd4e2;background:#f6f2f7;padding:28px 24px;text-align:center;font-size:12px;color:#4d1f50;">
+    <div style="font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px;">Customer Care &amp; Contact</div>
+    <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:18px;">
+      <a href="tel:+19296660040" style="color:#4d1f50;text-decoration:none;font-weight:500;">Call: +1 (929) 666-0040</a>
+      <a href="https://wa.me/19296660040" rel="noopener" target="_blank" style="color:#4d1f50;text-decoration:none;font-weight:500;">WhatsApp: +1 (929) 666-0040</a>
+    </div>
+  </footer>
+  <script>
+    function renderBag() {
+      const bag = JSON.parse(localStorage.getItem('hemloria_bag') || '[]');
+      const el = document.getElementById('bagContainer');
+      if (!bag.length) {
+        el.innerHTML = '<p style="color:#7c5c80;margin-bottom:24px;">Your bag is currently empty. Explore our American Denim cuts and jackets or browse our collections.</p>' +
+          '<a class="btn" href="/collections/american-denim">Shop American Denim</a> ' +
+          '<a class="btn btn--outline" style="margin-left:10px;" href="/collections/womens-best-sellers">Shop Best Sellers</a>';
+        return;
+      }
+      let total = 0;
+      const rows = bag.map((item, idx) => {
+        const sub = parseFloat(item.price) * (item.qty || 1);
+        total += sub;
+        return `<div class="bag-item">
+          <img src="${item.image}" alt="">
+          <div>
+            <a href="/products/${item.slug}" style="color:#4d1f50;font-weight:600;text-decoration:none;">${item.title}</a>
+            <div style="font-size:13px;color:#7c5c80;margin-top:4px;">Wash: ${item.wash} · Size: ${item.size} · ${item.inseam} · Qty: ${item.qty || 1}</div>
+            <button onclick="removeItem(${idx})" style="margin-top:6px;background:none;border:0;color:#7c5c80;text-decoration:underline;cursor:pointer;padding:0;font-size:12px;">Remove</button>
+          </div>
+          <div style="font-weight:600;">$${sub.toFixed(2)}</div>
+        </div>`;
+      }).join('');
+      const waSummary = encodeURIComponent('Hello Hemloria! Order inquiry: ' + bag.map(i => `${i.qty||1}x ${i.title} (${i.wash}, ${i.size}, ${i.inseam})`).join('; ') + ` | Total: $${total.toFixed(2)}`);
+      el.innerHTML = rows + `<div class="bag-summary">
+        <div><div style="font-size:12px;text-transform:uppercase;color:#7c5c80;">Estimated Total</div><div style="font-size:22px;font-weight:600;">$${total.toFixed(2)}</div></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn" href="https://wa.me/19296660040?text=${waSummary}" target="_blank" rel="noopener">Complete Order via WhatsApp</a>
+          <a class="btn btn--outline" href="/collections/american-denim">Continue Shopping</a>
+        </div>
+      </div>`;
+    }
+    window.removeItem = function(idx) {
+      const bag = JSON.parse(localStorage.getItem('hemloria_bag') || '[]');
+      bag.splice(idx, 1);
+      localStorage.setItem('hemloria_bag', JSON.stringify(bag));
+      renderBag();
+    };
+    renderBag();
+  </script>
+</body>
+</html>
