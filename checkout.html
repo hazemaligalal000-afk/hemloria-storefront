@@ -1,0 +1,1334 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="/cdn/shop/files/Lunya_Favicon__crop-center_height-48.png">
+  <title>Checkout — Hemloria</title>
+  <style>
+    :root {
+      --plum: #4d1f50;
+      --plum-dark: #38153a;
+      --plum-soft: #f6f2f7;
+      --border: #dfd4e2;
+      --border-focus: #4d1f50;
+      --muted: #7c5c80;
+      --text: #2e1230;
+      --error: #c8102e;
+      --success: #1b6b3a;
+      --bg: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--plum); }
+
+    /* Top Shopify-style Header */
+    .ck-header {
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+    }
+    .ck-header__inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ck-logo img {
+      height: 36px;
+      width: auto;
+      display: block;
+    }
+    .ck-bag-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--plum);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .ck-bag-link:hover { opacity: 0.75; }
+
+    /* Mobile Summary Toggle */
+    .ck-mobile-toggle {
+      display: none;
+      width: 100%;
+      background: var(--plum-soft);
+      border: 0;
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      font-family: inherit;
+      color: var(--plum);
+      cursor: pointer;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+    .ck-mobile-toggle__left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+    }
+    .ck-mobile-toggle__total {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    /* Two-column US Shopify Layout */
+    .ck-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.88fr);
+      min-height: calc(100vh - 73px);
+    }
+    .ck-main-col {
+      padding: 32px 44px 56px max(24px, calc((100vw - 1140px)/2 + 24px));
+      border-right: 1px solid var(--border);
+      background: #fff;
+    }
+    .ck-summary-col {
+      padding: 32px max(24px, calc((100vw - 1140px)/2 + 24px)) 56px 38px;
+      background: var(--plum-soft);
+    }
+    .ck-summary-sticky {
+      position: sticky;
+      top: 24px;
+      max-width: 440px;
+    }
+    .ck-main-inner {
+      max-width: 580px;
+      margin-left: auto;
+    }
+
+    /* Breadcrumb */
+    .ck-crumbs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .ck-crumbs a { text-decoration: none; color: var(--plum); }
+    .ck-crumbs .is-cur { font-weight: 600; color: var(--plum); }
+
+    /* Express Checkout */
+    .ck-express {
+      margin-bottom: 22px;
+    }
+    .ck-express__label {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .ck-express__btns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .ck-exp-btn {
+      height: 44px;
+      border: 0;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity .15s, transform .1s;
+    }
+    .ck-exp-btn:hover { opacity: 0.9; }
+    .ck-exp-btn:active { transform: scale(0.99); }
+    .ck-exp-btn--shop { background: #5a31f4; color: #fff; }
+    .ck-exp-btn--apple { background: #000000; color: #fff; }
+    .ck-exp-btn--gpay { background: #1f1f1f; color: #fff; }
+
+    .ck-or {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 20px 0 24px;
+    }
+    .ck-or::before, .ck-or::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Section Headings */
+    .ck-sec { margin-bottom: 28px; }
+    .ck-sec__head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .ck-sec h2 {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0;
+      color: var(--plum);
+    }
+    .ck-sec__sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 4px 0 12px;
+    }
+
+    /* Shopify Floating-style Fields */
+    .ck-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 12px;
+    }
+    .col-12 { grid-column: span 12; }
+    .col-6 { grid-column: span 6; }
+    .col-4 { grid-column: span 4; }
+
+    .ck-field {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .ck-field label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+      letter-spacing: 0.02em;
+    }
+    .ck-input, .ck-select {
+      width: 100%;
+      height: 44px;
+      padding: 10px 12px;
+      border: 1px solid #cfc2d3;
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .ck-input:focus, .ck-select:focus {
+      border-color: var(--plum);
+      box-shadow: 0 0 0 1px var(--plum);
+    }
+    .ck-input.is-invalid, .ck-select.is-invalid {
+      border-color: var(--error);
+      box-shadow: 0 0 0 1px var(--error);
+    }
+    .ck-err-msg {
+      font-size: 11.5px;
+      color: var(--error);
+      margin-top: 4px;
+      display: none;
+    }
+    .ck-input.is-invalid + .ck-err-msg,
+    .ck-select.is-invalid + .ck-err-msg {
+      display: block;
+    }
+
+    .ck-check {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13.5px;
+      color: var(--text);
+      margin-top: 10px;
+      cursor: pointer;
+    }
+    .ck-check input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--plum);
+      cursor: pointer;
+    }
+
+    /* Radio Accordion Cards (Shipping & Payment) */
+    .ck-radio-group {
+      border: 1px solid #cfc2d3;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .ck-radio-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .ck-radio-item:last-child { border-bottom: 0; }
+    .ck-radio-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: background .12s;
+    }
+    .ck-radio-item.is-selected > .ck-radio-head {
+      background: var(--plum-soft);
+    }
+    .ck-radio-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .ck-radio-left input[type="radio"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--plum);
+      margin: 0;
+    }
+    .ck-radio-sub {
+      display: block;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .ck-radio-price {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--plum);
+      white-space: nowrap;
+    }
+    .ck-radio-body {
+      display: none;
+      padding: 16px;
+      background: #faf8fb;
+      border-top: 1px solid var(--border);
+    }
+    .ck-radio-item.is-selected > .ck-radio-body {
+      display: block;
+    }
+    .ck-card-badges {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+    .ck-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border: 1px solid #d7cadb;
+      border-radius: 3px;
+      background: #fff;
+      color: var(--plum);
+      letter-spacing: 0.03em;
+    }
+
+    /* Primary Pay Button */
+    .ck-pay-btn {
+      width: 100%;
+      height: 54px;
+      border: 0;
+      border-radius: 6px;
+      background: var(--plum);
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background .15s;
+      margin-top: 10px;
+    }
+    .ck-pay-btn:hover { background: var(--plum-dark); }
+
+    .ck-footer-links {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .ck-footer-links a {
+      color: var(--plum);
+      text-decoration: none;
+    }
+    .ck-footer-links a:hover { text-decoration: underline; }
+
+    /* Right Summary Column */
+    .ck-items {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .ck-item {
+      display: grid;
+      grid-template-columns: 64px 1fr auto;
+      gap: 14px;
+      align-items: center;
+    }
+    .ck-item__thumb {
+      position: relative;
+      width: 64px;
+      height: 76px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    .ck-item__thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 5px;
+      display: block;
+    }
+    .ck-item__qty-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      min-width: 21px;
+      height: 21px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--plum);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ck-item__title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .ck-item__variant {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .ck-item__controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .ck-qty-btn {
+      width: 22px;
+      height: 22px;
+      border: 1px solid #cbbad0;
+      background: #fff;
+      color: var(--plum);
+      border-radius: 4px;
+      font-size: 13px;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0;
+    }
+    .ck-rm-btn {
+      background: none;
+      border: 0;
+      color: var(--muted);
+      font-size: 11.5px;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+    .ck-item__price {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    /* Promo Code */
+    .ck-promo {
+      display: flex;
+      gap: 10px;
+      padding: 16px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .ck-promo input { flex: 1; }
+    .ck-promo-btn {
+      height: 44px;
+      padding: 0 18px;
+      border: 1px solid #cbbad0;
+      border-radius: 5px;
+      background: #e9dfec;
+      color: var(--plum);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .ck-promo-btn:hover { background: var(--plum); color: #fff; border-color: var(--plum); }
+    .ck-promo-msg {
+      font-size: 12px;
+      margin-top: 8px;
+      color: var(--success);
+      display: none;
+    }
+
+    /* Totals */
+    .ck-totals {
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 14px;
+    }
+    .ck-tot-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text);
+    }
+    .ck-tot-row.is-muted { color: var(--muted); font-size: 13.5px; }
+    .ck-tot-row.is-grand {
+      margin-top: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--plum);
+    }
+    .ck-currency {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-right: 6px;
+    }
+
+    /* Order Confirmation Screen */
+    .ck-confirm {
+      display: none;
+    }
+    .ck-confirm__head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .ck-confirm__icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid var(--plum);
+      color: var(--plum);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ck-confirm-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px;
+      margin-bottom: 18px;
+      background: #fff;
+    }
+    .ck-confirm-card h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      color: var(--plum);
+    }
+    .ck-confirm-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+    .ck-confirm-grid strong {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .ck-wa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 6px;
+      background: var(--plum);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .ck-sec-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 22px;
+      border-radius: 6px;
+      border: 1px solid var(--plum);
+      background: #fff;
+      color: var(--plum);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    @media (max-width: 960px) {
+      .ck-mobile-toggle { display: flex; }
+      .ck-shell { grid-template-columns: 1fr; }
+      .ck-summary-col {
+        order: -1;
+        padding: 20px;
+        border-bottom: 1px solid var(--border);
+        display: none;
+      }
+      .ck-summary-col.is-open { display: block; }
+      .ck-summary-sticky { position: static; max-width: none; }
+      .ck-main-col { padding: 24px 20px 48px; border-right: 0; }
+      .ck-main-inner { max-width: none; }
+    }
+    @media (max-width: 560px) {
+      .col-6, .col-4 { grid-column: span 12; }
+      .ck-express__btns { grid-template-columns: 1fr; }
+      .ck-confirm-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="ck-header">
+    <div class="ck-header__inner">
+      <a class="ck-logo" href="/" aria-label="Hemloria">
+        <img src="/cdn/shop/t/1338/assets/hemloria-logo.png" alt="Hemloria">
+      </a>
+      <a class="ck-bag-link" href="/cart" title="Return to Bag">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span>Return to Bag</span>
+      </a>
+    </div>
+  </header>
+
+  <button type="button" class="ck-mobile-toggle" id="mobileSummaryToggle">
+    <span class="ck-mobile-toggle__left">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span id="mobileToggleLabel">Show order summary</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+    </span>
+    <span class="ck-mobile-toggle__total" id="mobileSummaryTotal">$0.00</span>
+  </button>
+
+  <div class="ck-shell">
+    <!-- LEFT: US SHOPIFY CHECKOUT FORM -->
+    <div class="ck-main-col">
+      <div class="ck-main-inner">
+        <nav class="ck-crumbs" aria-label="Checkout steps">
+          <a href="/cart">Cart</a>
+          <span>›</span>
+          <span class="is-cur">Information</span>
+          <span>›</span>
+          <span>Shipping</span>
+          <span>›</span>
+          <span>Payment</span>
+        </nav>
+
+        <div id="checkoutFormWrap">
+          <!-- Express Checkout -->
+          <div class="ck-express">
+            <div class="ck-express__label">Express checkout</div>
+            <div class="ck-express__btns">
+              <button type="button" class="ck-exp-btn ck-exp-btn--shop" data-express="Shop Pay">Shop Pay</button>
+              <button type="button" class="ck-exp-btn ck-exp-btn--apple" data-express="Apple Pay"> Pay</button>
+              <button type="button" class="ck-exp-btn ck-exp-btn--gpay" data-express="Google Pay">G Pay</button>
+            </div>
+          </div>
+
+          <div class="ck-or">OR</div>
+
+          <form id="checkoutForm" novalidate>
+            <!-- Contact -->
+            <section class="ck-sec">
+              <div class="ck-sec__head">
+                <h2>Contact</h2>
+              </div>
+              <div class="ck-grid">
+                <div class="ck-field col-12">
+                  <label for="email">Email or mobile phone number</label>
+                  <input class="ck-input" id="email" name="email" type="text" placeholder="Email or mobile phone number" required>
+                  <span class="ck-err-msg">Enter a valid email address or US phone number</span>
+                </div>
+              </div>
+              <label class="ck-check">
+                <input type="checkbox" id="marketingOptIn" checked>
+                <span>Email me with news and exclusive Hemloria offers</span>
+              </label>
+            </section>
+
+            <!-- Delivery -->
+            <section class="ck-sec">
+              <div class="ck-sec__head">
+                <h2>Delivery</h2>
+              </div>
+              <div class="ck-grid">
+                <div class="ck-field col-12">
+                  <label for="country">Country/Region</label>
+                  <select class="ck-select" id="country" name="country">
+                    <option value="US" selected>United States</option>
+                    <option value="CA">Canada</option>
+                    <option value="GB">United Kingdom</option>
+                    <option value="AE">United Arab Emirates</option>
+                    <option value="SA">Saudi Arabia</option>
+                    <option value="EG">Egypt</option>
+                  </select>
+                </div>
+                <div class="ck-field col-6">
+                  <label for="firstName">First name</label>
+                  <input class="ck-input" id="firstName" name="firstName" type="text" placeholder="First name" required>
+                  <span class="ck-err-msg">Enter a first name</span>
+                </div>
+                <div class="ck-field col-6">
+                  <label for="lastName">Last name</label>
+                  <input class="ck-input" id="lastName" name="lastName" type="text" placeholder="Last name" required>
+                  <span class="ck-err-msg">Enter a last name</span>
+                </div>
+                <div class="ck-field col-12">
+                  <label for="company">Company (optional)</label>
+                  <input class="ck-input" id="company" name="company" type="text" placeholder="Company (optional)">
+                </div>
+                <div class="ck-field col-12">
+                  <label for="address1">Address</label>
+                  <input class="ck-input" id="address1" name="address1" type="text" placeholder="Street address (e.g., 350 Fifth Ave)" required>
+                  <span class="ck-err-msg">Enter a shipping address</span>
+                </div>
+                <div class="ck-field col-12">
+                  <label for="address2">Apartment, suite, etc. (optional)</label>
+                  <input class="ck-input" id="address2" name="address2" type="text" placeholder="Apartment, suite, unit, building, floor, etc.">
+                </div>
+                <div class="ck-field col-4">
+                  <label for="city">City</label>
+                  <input class="ck-input" id="city" name="city" type="text" placeholder="City" required>
+                  <span class="ck-err-msg">Enter a city</span>
+                </div>
+                <div class="ck-field col-4" id="stateSelectWrap">
+                  <label for="stateSelect">State</label>
+                  <select class="ck-select" id="stateSelect" name="stateSelect">
+                    <option value="">State</option>
+                  </select>
+                  <span class="ck-err-msg">Select a state</span>
+                </div>
+                <div class="ck-field col-4" id="stateTextWrap" style="display:none;">
+                  <label for="stateText">Region / Governorate</label>
+                  <input class="ck-input" id="stateText" type="text" placeholder="Region">
+                </div>
+                <div class="ck-field col-4">
+                  <label for="zip" id="zipLabel">ZIP code</label>
+                  <input class="ck-input" id="zip" name="zip" type="text" placeholder="e.g., 10118" required>
+                  <span class="ck-err-msg">Enter a valid ZIP / postal code</span>
+                </div>
+                <div class="ck-field col-12">
+                  <label for="phone">Phone (for delivery &amp; SMS updates)</label>
+                  <input class="ck-input" id="phone" name="phone" type="tel" placeholder="+1 (929) 555-0199" required>
+                  <span class="ck-err-msg">Enter a phone number</span>
+                </div>
+              </div>
+              <label class="ck-check">
+                <input type="checkbox" id="saveInfo" checked>
+                <span>Save this information for next time</span>
+              </label>
+            </section>
+
+            <!-- Shipping Method -->
+            <section class="ck-sec">
+              <div class="ck-sec__head">
+                <h2>Shipping method</h2>
+              </div>
+              <div class="ck-radio-group" id="shippingGroup">
+                <label class="ck-radio-item is-selected">
+                  <span class="ck-radio-head">
+                    <span class="ck-radio-left">
+                      <input type="radio" name="shippingMethod" value="standard" checked>
+                      <span>Standard US Ground Shipping<span class="ck-radio-sub">3 to 5 business days (Free on orders $150+)</span></span>
+                    </span>
+                    <span class="ck-radio-price" id="stdShipPrice">$8.00</span>
+                  </span>
+                </label>
+                <label class="ck-radio-item">
+                  <span class="ck-radio-head">
+                    <span class="ck-radio-left">
+                      <input type="radio" name="shippingMethod" value="express2day">
+                      <span>UPS® 2nd Day Air<span class="ck-radio-sub">2 business days across the US</span></span>
+                    </span>
+                    <span class="ck-radio-price">$18.00</span>
+                  </span>
+                </label>
+                <label class="ck-radio-item">
+                  <span class="ck-radio-head">
+                    <span class="ck-radio-left">
+                      <input type="radio" name="shippingMethod" value="overnight">
+                      <span>FedEx Priority Overnight®<span class="ck-radio-sub">Next business day delivery</span></span>
+                    </span>
+                    <span class="ck-radio-price">$32.00</span>
+                  </span>
+                </label>
+              </div>
+            </section>
+
+            <!-- Payment -->
+            <section class="ck-sec">
+              <div class="ck-sec__head">
+                <h2>Payment</h2>
+              </div>
+              <p class="ck-sec__sub">All transactions are secure and encrypted.</p>
+              <div class="ck-radio-group" id="paymentGroup">
+                <!-- Credit Card -->
+                <div class="ck-radio-item is-selected" data-pay="card">
+                  <label class="ck-radio-head">
+                    <span class="ck-radio-left">
+                      <input type="radio" name="paymentMethod" value="card" checked>
+                      <span>Credit card</span>
+                    </span>
+                    <span class="ck-card-badges">
+                      <span class="ck-badge">VISA</span>
+                      <span class="ck-badge">MC</span>
+                      <span class="ck-badge">AMEX</span>
+                      <span class="ck-badge">DISC</span>
+                    </span>
+                  </label>
+                  <div class="ck-radio-body">
+                    <div class="ck-grid">
+                      <div class="ck-field col-12">
+                        <label for="cardNum">Card number</label>
+                        <input class="ck-input" id="cardNum" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456">
+                        <span class="ck-err-msg">Enter a card number</span>
+                      </div>
+                      <div class="ck-field col-6">
+                        <label for="cardExp">Expiration date (MM / YY)</label>
+                        <input class="ck-input" id="cardExp" inputmode="numeric" maxlength="7" placeholder="MM / YY">
+                        <span class="ck-err-msg">Enter expiration date</span>
+                      </div>
+                      <div class="ck-field col-6">
+                        <label for="cardCvv">Security code</label>
+                        <input class="ck-input" id="cardCvv" inputmode="numeric" maxlength="4" placeholder="CVV">
+                        <span class="ck-err-msg">Enter security code</span>
+                      </div>
+                      <div class="ck-field col-12">
+                        <label for="cardName">Name on card</label>
+                        <input class="ck-input" id="cardName" type="text" placeholder="Name on card">
+                        <span class="ck-err-msg">Enter the name on your card</span>
+                      </div>
+                    </div>
+                    <label class="ck-check" style="margin-top:14px;">
+                      <input type="checkbox" id="sameBilling" checked>
+                      <span>Use shipping address as billing address</span>
+                    </label>
+                    <div id="billingExtra" style="display:none;margin-top:12px;">
+                      <div class="ck-grid">
+                        <div class="ck-field col-12">
+                          <label for="billAddr">Billing street address</label>
+                          <input class="ck-input" id="billAddr" type="text" placeholder="Billing address">
+                        </div>
+                        <div class="ck-field col-6">
+                          <label for="billCity">Billing city</label>
+                          <input class="ck-input" id="billCity" type="text" placeholder="City">
+                        </div>
+                        <div class="ck-field col-6">
+                          <label for="billZip">Billing ZIP</label>
+                          <input class="ck-input" id="billZip" type="text" placeholder="ZIP code">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Shop Pay Installments -->
+                <div class="ck-radio-item" data-pay="shop_installments">
+                  <label class="ck-radio-head">
+                    <span class="ck-radio-left">
+                      <input type="radio" name="paymentMethod" value="shop_installments">
+                      <span>Shop Pay | Pay in full or in installments</span>
+                    </span>
+                    <span class="ck-badge" style="background:#5a31f4;color:#fff;border-color:#5a31f4;">Shop Pay</span>
+                  </label>
+                  <div class="ck-radio-body" style="font-size:13px;color:var(--muted);">
+                    Split your purchase into 4 interest-free biweekly payments of <strong id="installmentAmt" style="color:var(--plum);">$0.00</strong> with 0% APR.
+                  </div>
+                </div>
+
+                <!-- PayPal -->
+                <div class="ck-radio-item" data-pay="paypal">
+                  <label class="ck-radio-head">
+                    <span class="ck-radio-left">
+                      <input type="radio" name="paymentMethod" value="paypal">
+                      <span>PayPal</span>
+                    </span>
+                    <span class="ck-badge">PayPal</span>
+                  </label>
+                  <div class="ck-radio-body" style="font-size:13px;color:var(--muted);">
+                    After clicking "Complete order", your PayPal checkout confirmation will be prepared for this order.
+                  </div>
+                </div>
+
+                <!-- WhatsApp Concierge / COD -->
+                <div class="ck-radio-item" data-pay="whatsapp">
+                  <label class="ck-radio-head">
+                    <span class="ck-radio-left">
+                      <input type="radio" name="paymentMethod" value="whatsapp">
+                      <span>WhatsApp Concierge &amp; Direct Order (+1 929-666-0040)</span>
+                    </span>
+                    <span class="ck-badge">WHATSAPP</span>
+                  </label>
+                  <div class="ck-radio-body" style="font-size:13px;color:var(--muted);">
+                    Confirm your order instantly and finalize payment or Cash-on-Delivery directly with Hemloria Customer Care on WhatsApp.
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <button type="submit" class="ck-pay-btn" id="payNowBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span id="payBtnText">Pay now</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- ORDER CONFIRMATION (Shopify Thank-You State) -->
+        <div class="ck-confirm" id="orderConfirmWrap">
+          <div class="ck-confirm__head">
+            <div class="ck-confirm__icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <div style="font-size:13px;color:var(--muted);" id="confirmOrderId">Confirmation #HM-10482</div>
+              <h2 style="margin:2px 0 0;font-size:22px;color:var(--plum);" id="confirmThankYou">Thank you!</h2>
+            </div>
+          </div>
+
+          <div class="ck-confirm-card">
+            <h3>Your order is confirmed</h3>
+            <p style="margin:0;font-size:13.5px;color:var(--muted);">We’ve prepared your order summary. You can send this receipt directly to Hemloria Customer Care on WhatsApp (+1 929-666-0040) for instant dispatch &amp; tracking updates.</p>
+          </div>
+
+          <div class="ck-confirm-card">
+            <h3>Order details</h3>
+            <div class="ck-confirm-grid" id="confirmDetails"></div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;">
+            <a class="ck-wa-btn" id="confirmWaBtn" href="https://wa.me/19296660040" target="_blank" rel="noopener">Confirm &amp; Track on WhatsApp (+1 929-666-0040)</a>
+            <a class="ck-sec-btn" href="/">Continue Shopping</a>
+          </div>
+        </div>
+
+        <footer class="ck-footer-links">
+          <a href="/pages/faqs">Refund policy</a>
+          <a href="/policies/privacy-policy">Privacy policy</a>
+          <a href="/policies/terms-of-service">Terms of service</a>
+          <a href="tel:+19296660040">Customer Care: +1 (929) 666-0040</a>
+          <a href="https://wa.me/19296660040" target="_blank" rel="noopener">WhatsApp</a>
+        </footer>
+      </div>
+    </div>
+
+    <!-- RIGHT: ORDER SUMMARY -->
+    <aside class="ck-summary-col" id="summaryCol">
+      <div class="ck-summary-sticky">
+        <div class="ck-items" id="summaryItems"></div>
+
+        <div class="ck-promo">
+          <input class="ck-input" id="promoCode" type="text" placeholder="Discount code or gift card (try HEMLORIA15)">
+          <button type="button" class="ck-promo-btn" id="applyPromoBtn">Apply</button>
+        </div>
+        <div class="ck-promo-msg" id="promoMsg"></div>
+
+        <div class="ck-totals">
+          <div class="ck-tot-row is-muted">
+            <span>Subtotal</span>
+            <span id="sumSubtotal">$0.00</span>
+          </div>
+          <div class="ck-tot-row is-muted" id="discountRow" style="display:none;color:var(--success);">
+            <span id="discountLabel">Discount</span>
+            <span id="sumDiscount">-$0.00</span>
+          </div>
+          <div class="ck-tot-row is-muted">
+            <span>Shipping</span>
+            <span id="sumShipping">$0.00</span>
+          </div>
+          <div class="ck-tot-row is-muted">
+            <span id="taxLabel">Estimated US taxes</span>
+            <span id="sumTax">$0.00</span>
+          </div>
+          <div class="ck-tot-row is-grand">
+            <span>Total</span>
+            <span><span class="ck-currency">USD</span><span id="sumTotal">$0.00</span></span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      const US_STATES = [
+        ["AL","Alabama"],["AK","Alaska"],["AZ","Arizona"],["AR","Arkansas"],["CA","California"],
+        ["CO","Colorado"],["CT","Connecticut"],["DE","Delaware"],["DC","District of Columbia"],
+        ["FL","Florida"],["GA","Georgia"],["HI","Hawaii"],["ID","Idaho"],["IL","Illinois"],
+        ["IN","Indiana"],["IA","Iowa"],["KS","Kansas"],["KY","Kentucky"],["LA","Louisiana"],
+        ["ME","Maine"],["MD","Maryland"],["MA","Massachusetts"],["MI","Michigan"],["MN","Minnesota"],
+        ["MS","Mississippi"],["MO","Missouri"],["MT","Montana"],["NE","Nebraska"],["NV","Nevada"],
+        ["NH","New Hampshire"],["NJ","New Jersey"],["NM","New Mexico"],["NY","New York"],
+        ["NC","North Carolina"],["ND","North Dakota"],["OH","Ohio"],["OK","Oklahoma"],["OR","Oregon"],
+        ["PA","Pennsylvania"],["RI","Rhode Island"],["SC","South Carolina"],["SD","South Dakota"],
+        ["TN","Tennessee"],["TX","Texas"],["UT","Utah"],["VT","Vermont"],["VA","Virginia"],
+        ["WA","Washington"],["WV","West Virginia"],["WI","Wisconsin"],["WY","Wyoming"]
+      ];
+      const STATE_TAX = {
+        AK: 0, DE: 0, MT: 0, NH: 0, OR: 0,
+        NY: 0.08875, CA: 0.0825, TX: 0.0825, FL: 0.07, IL: 0.085, WA: 0.092, NJ: 0.06625,
+        MA: 0.0625, PA: 0.06, GA: 0.07, NC: 0.0675, VA: 0.0575, CO: 0.075, AZ: 0.084
+      };
+
+      const stateSelect = document.getElementById("stateSelect");
+      US_STATES.forEach(([code, name]) => {
+        const opt = document.createElement("option");
+        opt.value = code;
+        opt.textContent = name;
+        if (code === "NY") opt.selected = true;
+        stateSelect.appendChild(opt);
+      });
+
+      // Load items: check ?mode=buy (single direct checkout item) or localStorage hemloria_bag
+      const params = new URLSearchParams(location.search);
+      let items = [];
+      if (params.get("mode") === "buy") {
+        try {
+          const direct = JSON.parse(localStorage.getItem("hemloria_checkout_now") || "null");
+          if (direct && direct.title) items = [direct];
+        } catch (_) {}
+      }
+      if (!items.length) {
+        try {
+          items = JSON.parse(localStorage.getItem("hemloria_bag") || "[]");
+        } catch (_) { items = []; }
+      }
+      if (!items.length) {
+        try {
+          const direct = JSON.parse(localStorage.getItem("hemloria_checkout_now") || "null");
+          if (direct && direct.title) items = [direct];
+        } catch (_) {}
+      }
+
+      // Restore saved customer info
+      try {
+        const saved = JSON.parse(localStorage.getItem("hemloria_customer") || "null");
+        if (saved) {
+          ["email","firstName","lastName","company","address1","address2","city","zip","phone"].forEach(k => {
+            if (saved[k] && document.getElementById(k)) document.getElementById(k).value = saved[k];
+          });
+          if (saved.country) document.getElementById("country").value = saved.country;
+          if (saved.state) stateSelect.value = saved.state;
+        }
+      } catch (_) {}
+
+      let promo = { code: "", pct: 0, freeShip: false };
+
+      function getSubtotal() {
+        return items.reduce((s, it) => s + (parseFloat(it.price) || 0) * (parseInt(it.qty, 10) || 1), 0);
+      }
+
+      function getShippingCost(subtotal) {
+        const method = document.querySelector('input[name="shippingMethod"]:checked')?.value || "standard";
+        if (method === "express2day") return 18.0;
+        if (method === "overnight") return 32.0;
+        if (promo.freeShip || subtotal >= 150 || subtotal === 0) return 0.0;
+        return 8.0;
+      }
+
+      function getTaxRate() {
+        if (document.getElementById("country").value !== "US") return 0.0;
+        const st = stateSelect.value || "NY";
+        return st in STATE_TAX ? STATE_TAX[st] : 0.07;
+      }
+
+      function renderSummary() {
+        const container = document.getElementById("summaryItems");
+        if (!items.length) {
+          container.innerHTML = `<div style="padding:18px;background:#fff;border:1px solid var(--border);border-radius:6px;text-align:center;">
+            <div style="font-weight:600;margin-bottom:6px;">Your checkout bag is empty</div>
+            <div style="font-size:13px;color:var(--muted);margin-bottom:14px;">Browse our collections or American Denim to add items.</div>
+            <a href="/collections/american-denim" style="display:inline-block;padding:10px 18px;background:var(--plum);color:#fff;text-decoration:none;border-radius:4px;font-size:12px;font-weight:600;">Shop American Denim</a>
+          </div>`;
+        } else {
+          container.innerHTML = items.map((it, idx) => {
+            const qty = parseInt(it.qty, 10) || 1;
+            const lineTotal = ((parseFloat(it.price) || 0) * qty).toFixed(2);
+            const variantText = [it.wash, it.size, it.inseam, it.variant].filter(Boolean).join(" / ");
+            const imgSrc = it.image || "/cdn/shop/t/1338/assets/hemloria-logo.png";
+            return `
+              <div class="ck-item">
+                <div class="ck-item__thumb">
+                  <img src="${imgSrc}" alt="">
+                  <span class="ck-item__qty-badge">${qty}</span>
+                </div>
+                <div>
+                  <div class="ck-item__title">${it.title}</div>
+                  ${variantText ? `<div class="ck-item__variant">${variantText}</div>` : ""}
+                  <div class="ck-item__controls">
+                    <button type="button" class="ck-qty-btn" data-act="dec" data-idx="${idx}">-</button>
+                    <span style="font-size:12px;font-weight:600;">${qty}</span>
+                    <button type="button" class="ck-qty-btn" data-act="inc" data-idx="${idx}">+</button>
+                    <button type="button" class="ck-rm-btn" data-act="rm" data-idx="${idx}">Remove</button>
+                  </div>
+                </div>
+                <div class="ck-item__price">$${lineTotal}</div>
+              </div>`;
+          }).join("");
+        }
+
+        const subtotal = getSubtotal();
+        const discount = promo.pct ? +(subtotal * promo.pct).toFixed(2) : 0;
+        const discountedSub = Math.max(0, subtotal - discount);
+        const stdPrice = (promo.freeShip || subtotal >= 150 || subtotal === 0) ? "FREE" : "$8.00";
+        document.getElementById("stdShipPrice").textContent = stdPrice;
+
+        const ship = getShippingCost(discountedSub);
+        const taxRate = getTaxRate();
+        const tax = +(discountedSub * taxRate).toFixed(2);
+        const total = +(discountedSub + ship + tax).toFixed(2);
+
+        document.getElementById("sumSubtotal").textContent = `$${subtotal.toFixed(2)}`;
+        const dRow = document.getElementById("discountRow");
+        if (discount > 0) {
+          dRow.style.display = "flex";
+          document.getElementById("discountLabel").textContent = `Discount (${promo.code})`;
+          document.getElementById("sumDiscount").textContent = `-$${discount.toFixed(2)}`;
+        } else {
+          dRow.style.display = "none";
+        }
+        document.getElementById("sumShipping").textContent = ship === 0 ? "FREE" : `$${ship.toFixed(2)}`;
+        const country = document.getElementById("country").value;
+        document.getElementById("taxLabel").textContent = country === "US" ? `Estimated US sales tax (${stateSelect.value || "US"})` : "Estimated taxes";
+        document.getElementById("sumTax").textContent = `$${tax.toFixed(2)}`;
+        document.getElementById("sumTotal").textContent = `$${total.toFixed(2)}`;
+        document.getElementById("mobileSummaryTotal").textContent = `$${total.toFixed(2)}`;
+        document.getElementById("payBtnText").textContent = items.length ? `Pay now · $${total.toFixed(2)}` : "Complete order";
+        document.getElementById("installmentAmt").textContent = `$${(total / 4).toFixed(2)}`;
+        return { subtotal, discount, ship, tax, total };
+      }
+
+      document.getElementById("summaryItems").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-act]");
+        if (!btn) return;
+        const idx = parseInt(btn.dataset.idx, 10);
+        const act = btn.dataset.act;
+        if (act === "inc") items[idx].qty = (parseInt(items[idx].qty, 10) || 1) + 1;
+        else if (act === "dec") {
+          const q = (parseInt(items[idx].qty, 10) || 1) - 1;
+          if (q <= 0) items.splice(idx, 1);
+          else items[idx].qty = q;
+        } else if (act === "rm") {
+          items.splice(idx, 1);
+        }
+        if (params.get("mode") !== "buy") {
+          localStorage.setItem("hemloria_bag", JSON.stringify(items));
+        }
+        renderSummary();
+      });
+
+      // Country toggle
+      function syncCountry() {
+        const isUS = document.getElementById("country").value === "US";
+        document.getElementById("stateSelectWrap").style.display = isUS ? "flex" : "none";
+        document.getElementById("stateTextWrap").style.display = isUS ? "none" : "flex";
+        document.getElementById("zipLabel").textContent = isUS ? "ZIP code" : "Postal code";
+        document.getElementById("zip").placeholder = isUS ? "e.g., 10118" : "Postal code";
+        renderSummary();
+      }
+      document.getElementById("country").addEventListener("change", syncCountry);
+      stateSelect.addEventListener("change", renderSummary);
+
+      // Shipping & Payment radio UI
+      document.querySelectorAll('input[name="shippingMethod"]').forEach(r => {
+        r.addEventListener("change", () => {
+          document.querySelectorAll("#shippingGroup .ck-radio-item").forEach(el => el.classList.remove("is-selected"));
+          r.closest(".ck-radio-item").classList.add("is-selected");
+          renderSummary();
+        });
+      });
+
+      document.querySelectorAll('input[name="paymentMethod"]').forEach(r => {
+        r.addEventListener("change", () => {
+          document.querySelectorAll("#paymentGroup .ck-radio-item").forEach(el => el.classList.remove("is-selected"));
+          r.closest(".ck-radio-item").classList.add("is-selected");
+        });
+      });
+
+      document.getElementById("sameBilling").addEventListener("change", (e) => {
+        document.getElementById("billingExtra").style.display = e.target.checked ? "none" : "block";
+      });
+
+      // Card number & expiry auto-formatting
+      document.getElementById("cardNum").addEventListener("input", (e) => {
+        const d = e.target.value.replace(/\D/g, "").slice(0, 16);
+        e.target.value = d.replace(/(.{4})/g, "$1 ").trim();
+      });
+      document.getElementById("cardExp").addEventListener("input", (e) => {
+        const d = e.target.value.replace(/\D/g, "").slice(0, 4);
+        e.target.value = d.length > 2 ? d.slice(0, 2) + " / " + d.slice(2) : d;
+      });
+
+      // Promo codes
+      document.getElementById("applyPromoBtn").addEventListener("click", () => {
+        const raw = document.getElementById("promoCode").value.trim().toUpperCase();
+        const msgEl = document.getElementById("promoMsg");
+        msgEl.style.display = "block";
+        if (raw === "HEMLORIA15") {
+          promo = { code: "HEMLORIA15", pct: 0.15, freeShip: false };
+          msgEl.style.color = "var(--success)";
+          msgEl.textContent = "HEMLORIA15 applied — 15% off your order.";
+        } else if (raw === "WELCOME10") {
+          promo = { code: "WELCOME10", pct: 0.10, freeShip: false };
+          msgEl.style.color = "var(--success)";
+          msgEl.textContent = "WELCOME10 applied — 10% off your order.";
+        } else if (raw === "FREESHIP") {
+          promo = { code: "FREESHIP", pct: 0, freeShip: true };
+          msgEl.style.color = "var(--success)";
+          msgEl.textContent = "FREESHIP applied — Free US Ground Shipping.";
+        } else {
+          promo = { code: "", pct: 0, freeShip: false };
+          msgEl.style.color = "var(--error)";
+          msgEl.textContent = "Try HEMLORIA15 (15% off), WELCOME10 (10% off), or FREESHIP.";
+        }
+        renderSummary();
+      });
+
+      // Mobile summary accordion
+      document.getElementById("mobileSummaryToggle").addEventListener("click", () => {
+        const col = document.getElementById("summaryCol");
+        const open = col.classList.toggle("is-open");
+        document.getElementById("mobileToggleLabel").textContent = open ? "Hide order summary" : "Show order summary";
+      });
+
+      // Express buttons
+      document.querySelectorAll("[data-express]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const provider = btn.dataset.express;
+          const shipChoice = document.querySelector('input[name="paymentMethod"][value="shop_installments"]');
+          if (provider === "Shop Pay" && shipChoice) {
+            shipChoice.checked = true;
+            shipChoice.dispatchEvent(new Event("change"));
+          }
+          document.getElementById("email").focus();
+        });
+      });
+
+      function completeOrder(e) {
+        e.preventDefault();
+        if (!items.length) {
+          alert("Your bag is empty. Please add a product first.");
+          return;
+        }
+        const requiredIds = ["email", "firstName", "lastName", "address1", "city", "zip", "phone"];
+        const payMethod = document.querySelector('input[name="paymentMethod"]:checked')?.value || "card";
+        if (payMethod === "card") {
+          requiredIds.push("cardNum", "cardExp", "cardCvv", "cardName");
+        }
+        let valid = true;
+        document.querySelectorAll(".is-invalid").forEach(el => el.classList.remove("is-invalid"));
+        requiredIds.forEach(id => {
+          const el = document.getElementById(id);
+          if (!el || !el.value.trim()) {
+            el?.classList.add("is-invalid");
+            valid = false;
+          }
+        });
+        const isUS = document.getElementById("country").value === "US";
+        if (isUS && !stateSelect.value) {
+          stateSelect.classList.add("is-invalid");
+          valid = false;
+        }
+        if (!valid) {
+          const firstErr = document.querySelector(".is-invalid");
+          firstErr?.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+
+        const cust = {
+          email: document.getElementById("email").value.trim(),
+          country: document.getElementById("country").value,
+          firstName: document.getElementById("firstName").value.trim(),
+          lastName: document.getElementById("lastName").value.trim(),
+          company: document.getElementById("company").value.trim(),
+          address1: document.getElementById("address1").value.trim(),
+          address2: document.getElementById("address2").value.trim(),
+          city: document.getElementById("city").value.trim(),
+          state: isUS ? stateSelect.value : document.getElementById("stateText").value.trim(),
+          zip: document.getElementById("zip").value.trim(),
+          phone: document.getElementById("phone").value.trim(),
+        };
+        if (document.getElementById("saveInfo").checked) {
+          localStorage.setItem("hemloria_customer", JSON.stringify(cust));
+        }
+
+        const totals = renderSummary();
+        const orderNum = "HM-" + Math.floor(10000 + Math.random() * 89999);
+        const shipRadio = document.querySelector('input[name="shippingMethod"]:checked');
+        const shipLabel = shipRadio ? shipRadio.closest(".ck-radio-left").innerText.split("\n")[0] : "Standard US Ground Shipping";
+        const cardDigits = document.getElementById("cardNum").value.replace(/\D/g, "");
+        const payText = payMethod === "card"
+          ? `Credit Card ending in ${cardDigits.slice(-4) || "••••"}`
+          : payMethod === "shop_installments"
+            ? "Shop Pay (4 interest-free installments)"
+            : payMethod === "paypal"
+              ? "PayPal"
+              : "WhatsApp Concierge (+1 929-666-0040)";
+
+        document.getElementById("confirmOrderId").textContent = `Confirmation #${orderNum}`;
+        document.getElementById("confirmThankYou").textContent = `Thank you, ${cust.firstName}!`;
+        document.getElementById("confirmDetails").innerHTML = `
+          <div><strong>Contact information</strong>${cust.email}<br>${cust.phone}</div>
+          <div><strong>Payment method</strong>${payText} — $${totals.total.toFixed(2)}</div>
+          <div><strong>Shipping address</strong>${cust.firstName} ${cust.lastName}<br>${cust.address1}${cust.address2 ? ", " + cust.address2 : ""}<br>${cust.city}, ${cust.state} ${cust.zip}<br>${cust.country}</div>
+          <div><strong>Shipping method</strong>${shipLabel}</div>
+        `;
+
+        const itemLines = items.map(i => `${i.qty || 1}x ${i.title} (${[i.wash, i.size, i.inseam, i.variant].filter(Boolean).join(" / ") || "Standard"}) - $${i.price}`).join("; ");
+        const waMsg = encodeURIComponent(
+          `Hello Hemloria! Order #${orderNum}\n` +
+          `Customer: ${cust.firstName} ${cust.lastName} (${cust.phone}, ${cust.email})\n` +
+          `Ship to: ${cust.address1}, ${cust.city}, ${cust.state} ${cust.zip}, ${cust.country}\n` +
+          `Shipping: ${shipLabel}\n` +
+          `Items: ${itemLines}\n` +
+          `Total: $${totals.total.toFixed(2)} USD`
+        );
+        document.getElementById("confirmWaBtn").href = `https://wa.me/19296660040?text=${waMsg}`;
+
+        document.getElementById("checkoutFormWrap").style.display = "none";
+        document.getElementById("orderConfirmWrap").style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.getElementById("checkoutForm").addEventListener("submit", completeOrder);
+      syncCountry();
+    })();
+  </script>
+</body>
+</html>

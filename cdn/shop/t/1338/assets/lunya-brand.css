@@ -102,3 +102,12 @@
   .denim-grid { grid-template-columns:1fr; }
   .denim-spec-rows { grid-template-columns:1fr; }
 }
+
+/* hemloria-pdp-checkout-ui */
+.hemloria-checkout-wrap{margin-top:10px;width:100%;}
+.hemloria-checkout-btn{display:inline-flex !important;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;background:#4d1f50 !important;color:#ffffff !important;border:1px solid #4d1f50 !important;font-family:var(--lunya-utility-font),Arial,sans-serif;font-size:12px !important;font-weight:600 !important;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:background .15s,border-color .15s;}
+.hemloria-checkout-btn:hover{background:#38153a !important;border-color:#38153a !important;color:#ffffff !important;}
+.hemloria-checkout-btn--compact{min-height:40px;padding:8px 16px;width:auto;white-space:nowrap;}
+.hemloria-bag-toast{margin-top:10px;padding:12px 14px;background:#f6f2f7;border:1px solid #dfd4e2;border-left:3px solid #4d1f50;color:#4d1f50;font-size:12.5px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;}
+.hemloria-bag-toast__links{display:inline-flex;gap:12px;align-items:center;}
+.hemloria-bag-toast__links a{color:#4d1f50;font-weight:600;text-decoration:underline;text-underline-offset:3px;}

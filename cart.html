@@ -73,7 +73,8 @@
       el.innerHTML = rows + `<div class="bag-summary">
         <div><div style="font-size:12px;text-transform:uppercase;color:#7c5c80;">Estimated Total</div><div style="font-size:22px;font-weight:600;">$${total.toFixed(2)}</div></div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a class="btn" href="https://wa.me/19296660040?text=${waSummary}" target="_blank" rel="noopener">Complete Order via WhatsApp</a>
+          <a class="btn" href="${location.protocol === 'file:' ? 'checkout.html' : '/checkout'}">Proceed to Checkout</a>
+          <a class="btn btn--outline" href="https://wa.me/19296660040?text=${waSummary}" target="_blank" rel="noopener">Order via WhatsApp</a>
           <a class="btn btn--outline" href="/collections/american-denim">Continue Shopping</a>
         </div>
       </div>`;

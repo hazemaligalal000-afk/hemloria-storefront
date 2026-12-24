@@ -1216,11 +1216,15 @@
         </div>
 
         <div class="denim-cta-row" style="margin-top:24px;">
-          <button type="button" class="denim-btn" id="addToBagBtn">Add to Bag — $138.00</button>
+          <button type="button" class="denim-btn" id="buyNowBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Complete Order — Checkout</span>
+          </button>
+          <button type="button" class="denim-btn denim-btn--outline" id="addToBagBtn">Add to Bag — $138.00</button>
           <a class="denim-btn denim-btn--outline" id="waOrderBtn" href="https://wa.me/19296660040" target="_blank" rel="noopener">Order on WhatsApp</a>
           <a class="denim-btn denim-btn--outline" href="tel:+19296660040">Call +1 (929) 666-0040</a>
         </div>
-        <div class="denim-toast" id="bagToast">Added to your bag! <a href="/cart" style="color:#4d1f50;font-weight:600;">View Bag</a></div>
+        <div class="denim-toast" id="bagToast">Added to your bag! <a href="/cart" style="color:#4d1f50;font-weight:600;margin-right:10px;">View Bag</a> <a href="/checkout" style="color:#4d1f50;font-weight:700;">Proceed to Checkout →</a></div>
 
         <div class="denim-spec-box">
           <h3>American Denim Specifications</h3>
@@ -1392,12 +1396,20 @@
       syncWa();
     });
   });
-  document.getElementById('addToBagBtn').addEventListener('click', () => {
+  function pushToBag() {
     const bag = JSON.parse(localStorage.getItem('hemloria_bag') || '[]');
     const existing = bag.find(i => i.slug === state.slug && i.wash === state.wash && i.size === state.size && i.inseam === state.inseam);
     if (existing) { existing.qty = (existing.qty || 1) + 1; }
     else { bag.push({ ...state, qty: 1 }); }
     localStorage.setItem('hemloria_bag', JSON.stringify(bag));
+  }
+  document.getElementById('buyNowBtn').addEventListener('click', () => {
+    localStorage.setItem('hemloria_checkout_now', JSON.stringify({ ...state, qty: 1 }));
+    pushToBag();
+    location.href = location.protocol === 'file:' ? '../checkout.html?mode=buy' : '/checkout?mode=buy';
+  });
+  document.getElementById('addToBagBtn').addEventListener('click', () => {
+    pushToBag();
     document.getElementById('bagToast').style.display = 'block';
   });
 })();
