@@ -4,12 +4,28 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/collections",
+      "destination": "/collections/womens-all"
+    },
+    {
+      "source": "/collections/best-sellers",
+      "destination": "/collections/womens-best-sellers"
+    },
+    {
       "source": "/collections/:collection/products/:product",
-      "destination": "/products/:product.html"
+      "destination": "/products/:product"
     },
     {
       "source": "/policies/:slug",
-      "destination": "/pages/us-laws-compliance.html"
+      "destination": "/pages/us-laws-compliance"
+    },
+    {
+      "source": "/blogs/nightstand/tagged/:tag",
+      "destination": "/blogs/nightstand"
+    },
+    {
+      "source": "/blogs/:blog.atom",
+      "destination": "/blogs/:blog"
     }
   ],
   "headers": [

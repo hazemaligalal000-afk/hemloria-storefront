@@ -164,3 +164,18 @@
   else boot();
   document.addEventListener("on:variant:change", () => setTimeout(injectButtons, 50));
 })();
+
+
+/* hemloria-quickbuy-and-variant-fix */
+(()=>{
+  const triggerInject = () => {
+    document.dispatchEvent(new CustomEvent("on:variant:change"));
+  };
+  document.addEventListener("on:quickbuy:after-open", () => setTimeout(triggerInject, 40));
+  document.addEventListener("click", (e) => {
+    if (e.target.closest(".quickbuy-toggle")) {
+      setTimeout(triggerInject, 350);
+      setTimeout(triggerInject, 900);
+    }
+  });
+})();
